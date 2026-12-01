@@ -1,0 +1,9 @@
+DEFINE
+    MEASURE 'State'[Total Revenue] = SUM(Trip[Revenue_$])
+    MEASURE 'State'[Total Expense] = SUM(Trip[Expense_$])
+    MEASURE 'State'[Total Profit] = SUM(Trip[Profit_$])
+    MEASURE 'State'[Delivered %] = DIVIDE(CALCULATE(COUNTROWS(Trip), 
+Trip[Delivered] = "Yes"), COUNTROWS(Trip))
+    MEASURE 'State'[Profit Margin %] = DIVIDE([Total Profit], [Total Revenue], 0)
+)
+
